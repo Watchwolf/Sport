@@ -82,7 +82,7 @@ li+li{margin-top:3px}
  .hint{display:none}}
 </style></head><body><div class="wrap">
 <header><div><h1>Décembre 2026 · <span>Sidious</span> et moi</h1>
-<p class="sub">Objectif mars 2027 : 5 km en cani-VTT ensemble. Pour moi, VTT, triathlon en entretien et renfo.</p></div>
+<p class="sub">Objectif mars 2027 : 5 km en cani-VTT ensemble. Pour moi, VTT, 2 courses et 2 natations par semaine, renfo.</p></div>
 <div class="meta">Du lundi 7 décembre au dimanche 3 janvier<br>Sortie longue : <b>3,5 → 4,5 km</b></div></header>
 <div class="grid" id="g"></div>
 <div class="foot">
@@ -106,17 +106,17 @@ const J=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 // [jour, type Sidious, km traction, détail Sidious, mes séances [[type, texte]], note, km en liberté]
 const S=[
  {n:'Semaine 1 · Reprise',km:'15',lb:'10',x:'5 sorties ensemble',d:[
-  [7,0,0,'',[['NA','40 min technique'],['RF','25 min']]],[8,'E',3,'',[['CV',''],['VT','']],'',3],[9,'O',3,'',[['CV',''],['VT','']],'',3],
-  [10,0,0,'',[['CP','40 min facile']]],[11,'V',3,'5 × 200 m',[['CV',''],['VT','45 min seul'],['GA','15 min']]],[12,'Rc',2.5,'',[['CV','']]],[13,'L',3.5,'',[['CV',''],['VT','']],'',4]]},
+  [7,0,0,'',[['NA','40 min technique'],['RF','25 min']]],[8,'E',3,'',[['VT','6 km']],'',3],[9,'O',3,'',[['VT','6 km']],'',3],
+  [10,0,0,'',[['CP','40 min facile'],['NA','30 min souple']]],[11,'V',3,'5 × 200 m',[['VT','18 km, dont 15 seul'],['GA','15 min']]],[12,'Rc',2.5,'',[['VT','2,5 km'],['CP','30 min facile']]],[13,'L',3.5,'',[['VT','7,5 km']],'',4]]},
  {n:'Semaine 2 · Montée en charge',km:'16,5',lb:'12',x:'5 sorties ensemble',d:[
-  [14,0,0,'',[['NA','45 min'],['RF','25 min']]],[15,'E',3.5,'',[['CV',''],['VT','']],'',4],[16,'O',3,'',[['CV',''],['VT','']],'',3],
-  [17,0,0,'',[['CP','45 min facile']]],[18,'V',3,'6 × 200 m',[['CV',''],['VT','45 min seul'],['GA','15 min']]],[19,'Rc',3,'',[['CV','']]],[20,'L',4,'',[['CV',''],['VT','']],'',5]]},
+  [14,0,0,'',[['NA','45 min'],['RF','25 min']]],[15,'E',3.5,'',[['VT','7,5 km']],'',4],[16,'O',3,'',[['VT','6 km']],'',3],
+  [17,0,0,'',[['CP','45 min facile'],['NA','30 min souple']]],[18,'V',3,'6 × 200 m',[['VT','18 km, dont 15 seul'],['GA','15 min']]],[19,'Rc',3,'',[['VT','3 km'],['CP','30 min facile']]],[20,'L',4,'',[['VT','9 km']],'',5]]},
  {n:'Semaine 3 · Noël, allégée',km:'13',lb:'7',x:'4 sorties ensemble',d:[
-  [21,0,0,'',[['NA','40 min'],['RF','20 min']]],[22,'E',3.5,'',[['CV',''],['VT','']],'',3],[23,'O',3,'+ accélérations',[['CV','']]],
-  [24,0,0,'',[['CP','35 min, le matin']]],[25,0,0,'',[],'Noël : pas de restes de fête pour Sidious'],[26,'Rc',2.5,'',[['CV','']]],[27,'L',4,'',[['CV',''],['VT','']],'',4]]},
+  [21,0,0,'',[['NA','40 min'],['RF','20 min']]],[22,'E',3.5,'',[['VT','6,5 km']],'',3],[23,'O',3,'+ accélérations',[['VT','3 km'],['NA','30 min souple']]],
+  [24,0,0,'',[['CP','35 min, le matin']]],[25,0,0,'',[],'Noël : pas de restes de fête pour Sidious'],[26,'Rc',2.5,'',[['VT','2,5 km'],['CP','30 min facile']]],[27,'L',4,'',[['VT','8 km']],'',4]]},
  {n:'Semaine 4 · Charge haute',km:'17',lb:'13',x:'5 sorties ensemble',d:[
-  [28,0,0,'',[['NA','45 min'],['RF','25 min']]],[29,'E',3.5,'',[['CV',''],['VT','']],'',4],[30,'O',3,'',[['CV',''],['VT','']],'',4],
-  [31,'V',3,'6 × 200 m, le matin',[['CV',''],['VT','45 min seul'],['GA','15 min']]],[1,0,0,'',[['CP','40 min facile']],'Pétards : garder Sidious au calme'],[2,'Rc',3,'',[['CV','']]],[3,'L',4.5,'',[['CV',''],['VT','']],'',5]]}
+  [28,0,0,'',[['NA','45 min'],['RF','25 min']]],[29,'E',3.5,'',[['VT','7,5 km']],'',4],[30,'O',3,'',[['VT','7 km'],['NA','30 min souple']],'',4],
+  [31,'V',3,'6 × 200 m, le matin',[['VT','18 km, dont 15 seul'],['GA','15 min']]],[1,0,0,'',[['CP','40 min facile']],'Pétards : garder Sidious au calme'],[2,'Rc',3,'',[['VT','3 km'],['CP','30 min facile']]],[3,'L',4.5,'',[['VT','9,5 km']],'',5]]}
 ];
 const mo=(w,i)=>(w===3&&i>=4)?'janv.':'déc.';
 const fr=v=>String(v).replace('.',',');
@@ -133,5 +133,5 @@ S.forEach((w,wi)=>{
   `</div>`+(note?`<div class="note">${note}</div>`:'')+`</div>`).join('');
 });
 document.getElementById('g').innerHTML=h;
-document.getElementById('leg').innerHTML='<h3>Sidious</h3>'+Object.keys(T).map(k=>`<div>${tag(k,T[k])}${TD[k]}</div>`).join('')+`<div>${tag('LI','Libre')}Il suit le VTT sans harnais, à son allure, juste après la séance</div>`+'<h3>Moi</h3>'+`<div>${tag('CV','Cani-VTT')}La séance de Sidious</div><div>${tag('VT','VTT')}Mon vélo : à la suite, Sidious libre, ou seul le vendredi</div><div>${tag('NA','Natation')}${tag('CP','Course')}${tag('RF','Renfo')}${tag('GA','Gainage')}Seul</div>`;
+document.getElementById('leg').innerHTML='<h3>Sidious</h3>'+Object.keys(T).map(k=>`<div>${tag(k,T[k])}${TD[k]}</div>`).join('')+`<div>${tag('LI','Libre')}Il suit le VTT sans harnais, à son allure, juste après la séance</div>`+'<h3>Moi</h3>'+`<div>${tag('VT','VTT')}Distance totale du jour : cani-VTT, puis Sidious libre (ou seul après la vitesse)</div><div>${tag('NA','Natation')}${tag('CP','Course')}${tag('RF','Renfo')}${tag('GA','Gainage')}Seul</div>`;
 }</script></body></html>
