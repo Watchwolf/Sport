@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Décembre 2026 · Sidious et moi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carnet d'entraînement de musher, net et pratique, fait pour le frigo
+   IDEA: le planning papier punaisé au chenil, une case par jour, à cocher au stylo
+   PICTURE: la grille du mois ; dans chaque case, Sidious en haut, moi en bas, une ligne chacun
+   COLOUR and TYPE: blanc neige, encre noire, orange harnais ; Barlow Condensed + Barlow
+   LAYOUT: bandeau par semaine (nom, km), 7 jours pleine largeur, légende et règles en pied */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121313);--ink:light-dark(#141414,#efefef);--mut:light-dark(#5d6266,#a4a9ad);--line:light-dark(#d4d6d8,#33373a);--off:light-dark(#f4f5f6,#1b1d1e);--acc:#ff6a13;
+--E:light-dark(#1f5fa8,#3d7fcc);--O:light-dark(#6b3fa0,#8b62c4);--V:light-dark(#d0430b,#d8561f);--Rc:light-dark(#2f7d6d,#2f8f7c);--L:light-dark(#141414,#000);
+--CV:#e85d0c;--VT:light-dark(#3d6b1f,#4f8a2a);--LI:light-dark(#3d6b1f,#4f8a2a);--NA:light-dark(#0f7c99,#1a8fb0);--CP:light-dark(#8a5a12,#a06c1c);--RF:light-dark(#4b5258,#5c646b);--GA:light-dark(#4b5258,#5c646b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1400px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,14px)}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;border-top:6px solid var(--ink);padding-top:12px;margin-bottom:14px}
+h1{font:800 clamp(32px,4.4vw,48px)/1.05 'Barlow Condensed',sans-serif;margin:0;text-wrap:balance}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:4px 0 0}
+.meta{font:600 16px/1.3 'Barlow Condensed',sans-serif;text-align:right;color:var(--mut)}
+.meta b{color:var(--ink);font-size:20px}
+.scrollx{overflow-x:auto}
+.grid{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));border-left:1px solid var(--line);min-width:880px}
+.grid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hd{font:600 15px 'Barlow Condensed',sans-serif;color:var(--mut);padding:6px 10px;border-top:1px solid var(--line)}
+.wk{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:8px 10px 6px;background:var(--ink);color:var(--bg);border-right:0!important}
+.wk b{font:800 19px/1 'Barlow Condensed',sans-serif}
+.wk .n{font:800 19px/1 'Barlow Condensed',sans-serif;color:var(--acc)}
+.wk span{font:600 15px/1 'Barlow Condensed',sans-serif;opacity:.8}
+.dt{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 2px;border-bottom:0!important}
+.d{font:800 26px/1 'Barlow Condensed',sans-serif}
+.box{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:3px;flex:none}
+.c{padding:6px 10px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:48px;border-bottom:1px dashed var(--line)!important}
+.c.last{border-bottom:1px solid var(--line)!important}
+.rest{background:var(--off)}
+.lab{font:600 13px/1 'Barlow Condensed',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;display:flex;align-items:center;background:var(--off)}
+.lab.e{border-bottom:0!important}.dt+.c,.lab.e+.lab{}
+.off{background:repeating-linear-gradient(135deg,var(--off) 0 8px,var(--bg) 8px 16px);padding:6px 10px 10px;display:flex;flex-direction:column;gap:4px}.off .offt{margin-top:auto}.off .rp{margin-bottom:auto}
+.offt{font:800 26px/1 'Barlow Condensed',sans-serif;color:var(--mut)}
+.line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{font:600 14px/1 'Barlow Condensed',sans-serif;color:#fff;padding:4px 7px;border-radius:4px;white-space:nowrap}
+.km{font:800 22px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.km.sm{font-size:19px}.km i{font-style:normal;font-size:14px;color:var(--mut);margin-left:1px}
+.txt{font-size:15px;line-height:1.2}.km.sm+.txt{color:var(--mut);font-size:14px}
+.rp{font-size:14px;color:var(--mut)}
+.note{font-size:14px;color:var(--acc);font-weight:600;line-height:1.25}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px 32px;margin-top:18px}
+.foot h2{font:800 20px/1.1 'Barlow Condensed',sans-serif;margin:0 0 8px}
+.leg{display:grid;gap:6px;font-size:15px}
+.leg div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.leg h3{font:600 14px 'Barlow Condensed',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:6px 0 0}
+ul{margin:0;padding-left:18px;font-size:15px;line-height:1.4}
+li+li{margin-top:3px}
+.hint{font-size:14px;color:var(--mut);margin-top:14px}
+@media(max-width:900px){.foot{grid-template-columns:minmax(0,1fr)}}
+@page{size:A4 landscape;margin:6mm}
+@media print{
+ :root{color-scheme:light}
+ body{font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{max-width:none;padding:0}.scrollx{overflow:visible}.grid{min-width:0;grid-template-columns:44px repeat(7,minmax(0,1fr))}
+ header{margin-bottom:6px;padding-top:5px;border-top-width:4px}
+ h1{font-size:24pt}.sub,.meta{font-size:10pt}.meta b{font-size:13pt}
+ .hd{padding:3px 8px;font-size:10.5pt}
+ .pb{break-before:page}
+ .wk{padding:5px 8px}.wk b,.wk .n{font-size:13pt}.wk span{font-size:10.5pt}
+ .dt{padding:4px 8px 1px}.d{font-size:16pt}.box{width:13px;height:13px}
+ .c{min-height:14mm;padding:4px 7px;gap:3px}.lab{font-size:8pt;padding:4px 5px}
+ .tag{font-size:9.5pt;padding:3px 5px}.km{font-size:15pt}.km.sm{font-size:13pt}.km i{font-size:9pt}
+ .txt,.rp{font-size:9.5pt}.km.sm+.txt{font-size:9pt}.note{font-size:9pt}.offt{font-size:20pt}
+ .foot{margin-top:8px;gap:4px 24px;break-inside:avoid}.foot h2{font-size:13pt;margin-bottom:4px}
+ .leg{font-size:9.5pt;gap:3px}.leg h3{font-size:8.5pt;margin:3px 0 0}
+ ul{font-size:9.5pt;line-height:1.35}
+ .hint{display:none}}
+</style></head><body><div class="wrap">
+<header><div><h1>Décembre 2026 · <span>Sidious</span> et moi</h1>
+<p class="sub">Objectif mars 2027 : 5 km en cani-VTT. Course le matin, cani-VTT et VTT à midi, natation, gainage et renfo le soir.</p></div>
+<div class="meta">Du lundi 7 décembre au dimanche 3 janvier<br>Plus longue sortie : <b>3,5 → 4,5 km</b> en cani-VTT</div></header>
+<div class="scrollx"><div class="grid" id="g"></div></div>
+<div class="foot">
+<div><h2>Légende</h2><div class="leg" id="leg"></div></div>
+<div><h2>À chaque sortie avec Sidious</h2><ul>
+<li>Échauffement 10 min (marche puis trot). La partie libre sert de retour au calme, puis 5 min de marche.</li>
+<li>En liberté, c'est lui qui donne l'allure : rouler au trot, pause eau à mi-parcours, et on rentre s'il traîne derrière.</li>
+<li>Pas de séance dans les 2 h après un repas, et pas de repas avant 1 h après.</li>
+<li>Au-dessus de 12–15 °C ou par temps humide : raccourcir ou ralentir.</li>
+<li>Coussinets vérifiés au retour (glace, sel, sol gelé). De l'eau dans le sac.</li>
+<li>Il ralentit, boite, refuse ou halète très fort : on finit en marchant.</li>
+<li>S'il est moins vif, la séance du samedi saute en premier. Une séance manquée ne se rattrape pas.</li>
+<li>Mercredi : off complet pour nous deux. Vendredi : repos pour Sidious.</li>
+</ul></div></div>
+<p class="hint">Pour imprimer : ouvre la page seule, puis Ctrl+P (Cmd+P sur Mac), format A4 paysage. Les cases se cochent au stylo.</p>
+</div>
+<script>{
+const M={CV:'Cani-VTT',VT:'VTT',CP:'Course',NA:'Natation',GA:'Gainage',RF:'Renfo'};
+const SL={m:'Matin',d:'Midi',s:'Soir'};
+const J=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+// [jour, [[moment m/d/s, sport, détail]] ou null si off, note]
+const S=[{"n": "Semaine 1 · Reprise", "km": "15", "lb": "19", "x": "5 sorties", "d": [[7, [["d", "CV", 3], ["d", "VT", "6 km, Sidious libre"], ["s", "NA", "40 min technique"]], ""], [8, [["m", "CP", "30 min facile"], ["d", "CV", 3], ["d", "VT", "6 km, Sidious libre"]], ""], [9, null, null], [10, [["d", "CV", 3], ["d", "VT", "15 km seul"], ["s", "GA", "15 min"]], ""], [11, [["m", "CP", "40 min facile"], ["s", "NA", "30 min souple"]], ""], [12, [["d", "CV", 2.5], ["s", "RF", "25 min"]], ""], [13, [["d", "CV", 3.5], ["d", "VT", "7 km, Sidious libre"]], ""]]}, {"n": "Semaine 2 · Montée en charge", "km": "16,5", "lb": "21", "x": "5 sorties", "d": [[14, [["d", "CV", 3], ["d", "VT", "6 km, Sidious libre"], ["s", "NA", "45 min, dont 6 × 100 m"]], ""], [15, [["m", "CP", "30 min facile"], ["d", "CV", 3.5], ["d", "VT", "7 km, Sidious libre"]], ""], [16, null, null], [17, [["d", "CV", 3], ["d", "VT", "15 km seul"], ["s", "GA", "15 min"]], ""], [18, [["m", "CP", "45 min facile"], ["s", "NA", "30 min souple"]], ""], [19, [["d", "CV", 3], ["s", "RF", "25 min"]], ""], [20, [["d", "CV", 4], ["d", "VT", "8 km, Sidious libre"]], ""]]}, {"n": "Semaine 3 · Noël, allégée", "km": "13", "lb": "13", "x": "4 sorties", "d": [[21, [["d", "CV", 3], ["s", "NA", "40 min (si piscine ouverte)"]], ""], [22, [["m", "CP", "30 min facile"], ["d", "CV", 3.5], ["d", "VT", "6 km, Sidious libre"]], ""], [23, null, null], [24, [["m", "CP", "35 min facile"], ["s", "NA", "30 min souple (si ouverte)"]], ""], [25, [], "Noël : pas de restes de fête pour Sidious"], [26, [["d", "CV", 2.5], ["s", "RF", "25 min"]], ""], [27, [["d", "CV", 4], ["d", "VT", "7 km, Sidious libre"]], ""]]}, {"n": "Semaine 4 · Charge haute", "km": "17", "lb": "24", "x": "5 sorties", "d": [[28, [["d", "CV", 3], ["d", "VT", "7 km, Sidious libre"], ["s", "NA", "45 min"]], ""], [29, [["m", "CP", "30 min facile"], ["d", "CV", 3.5], ["d", "VT", "8 km, Sidious libre"]], ""], [30, null, null], [31, [["d", "CV", 3], ["d", "VT", "15 km seul"], ["s", "GA", "15 min"]], ""], [1, [["m", "CP", "40 min facile"], ["s", "NA", "30 min souple (si ouverte)"]], "Pétards : garder Sidious au calme"], [2, [["d", "CV", 3], ["s", "RF", "25 min"]], ""], [3, [["d", "CV", 4.5], ["d", "VT", "9 km, Sidious libre"]], ""]]}];
+const mo=(w,i)=>(w===3&&i>=4)?'janv.':'déc.';
+const fr=v=>String(v).replace('.',',');
+const tag=(c,t)=>`<span class="tag" style="background:var(--${c})">${t}</span>`;
+const item=([s,k,x])=>k==='CV'?`<div class="line">${tag(k,M[k])}<span class="km">${fr(x)}<i>km</i></span></div>`
+ :k==='VT'?(()=>{const [n,...r]=x.split(' km');return `<div class="line">${tag(k,M[k])}<span class="km sm">${n}<i>km</i></span><span class="txt">${r.join('').replace(/^,\s*/,'')}</span></div>`})()
+ :`<div class="line">${tag(k,M[k])}<span class="txt">${x}</span></div>`;
+let h='<div class="hd" style="grid-row:1;grid-column:1"></div>'+J.map((j,i)=>`<div class="hd" style="grid-row:1;grid-column:${i+2}">${j}</div>`).join('');
+const at=(r,c,cls,inner,span)=>`<div class="${cls}" style="grid-row:${r}${span?' / span '+span:''};grid-column:${c}">${inner}</div>`;
+S.forEach((w,wi)=>{
+ const r=2+wi*5;
+ h+=`<div class="wk${wi===2?' pb':''}" style="grid-row:${r}"><b>${w.n}</b><span class="n">${w.km} km en cani-VTT</span><span>+ ${w.lb} km en liberté · ${w.x} de cani-VTT</span></div>`;
+ h+=at(r+1,1,'lab e','');
+ ['m','d','s'].forEach((sl,k)=>{h+=at(r+2+k,1,'lab'+(k===2?' last':''),SL[sl])});
+ w.d.forEach(([d,it,note],i)=>{
+  const c=i+2;
+  if(!it){h+=at(r+1,c,'off',`<span class="d">${d}</span><span class="offt">Off</span><span class="rp">Journée libre pour nous deux</span>`,4);return}
+  const rest=!it.some(x=>x[1]==='CV'), R=rest?' rest':'';
+  h+=at(r+1,c,'dt'+R,`<span class="d">${d}</span><span class="box" aria-hidden="true"></span>`);
+  ['m','d','s'].forEach((sl,k)=>{
+   const xs=it.filter(x=>x[0]===sl);
+   let inner=xs.map(item).join('');
+   if(sl==='d'&&rest)inner+='<div class="rp">Sidious au repos</div>';
+   if(sl==='d'&&note)inner+=`<div class="note">${note}</div>`;
+   h+=at(r+2+k,c,'c'+R+(k===2?' last':''),inner);
+  });
+ });
+});
+document.getElementById('g').innerHTML=h;
+document.getElementById('leg').innerHTML=`<h3>Matin</h3><div>${tag('CP','Course')}Footing facile, jamais deux jours de suite</div>`+
+ `<h3>Midi</h3><div>${tag('CV','Cani-VTT')}Sidious en traction, la distance progresse chaque semaine</div><div>${tag('VT','VTT')}Juste après, Sidious libre derrière moi, ou seul le jeudi</div>`+
+ `<h3>Soir</h3><div>${tag('NA','Natation')}${tag('GA','Gainage')}${tag('RF','Renfo')}</div>`;
+}</script></body></html>
