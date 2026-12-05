@@ -22,29 +22,30 @@ h1 span{color:var(--acc)}
 .sub{color:var(--mut);margin:4px 0 0}
 .meta{font:600 16px/1.3 'Barlow Condensed',sans-serif;text-align:right;color:var(--mut)}
 .meta b{color:var(--ink);font-size:20px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line)}
+.scrollx{overflow-x:auto}
+.grid{display:grid;grid-template-columns:64px repeat(7,minmax(0,1fr));border-left:1px solid var(--line);min-width:880px}
 .grid>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hd{font:600 15px 'Barlow Condensed',sans-serif;color:var(--mut);padding:6px 10px;border-top:1px solid var(--line)}
 .wk{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:8px 10px 6px;background:var(--ink);color:var(--bg);border-right:0!important}
 .wk b{font:800 19px/1 'Barlow Condensed',sans-serif}
 .wk .n{font:800 19px/1 'Barlow Condensed',sans-serif;color:var(--acc)}
 .wk span{font:600 15px/1 'Barlow Condensed',sans-serif;opacity:.8}
-.day{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px;min-height:150px}
-.day.rest{background:var(--off)}.day.off{background:repeating-linear-gradient(135deg,var(--off) 0 8px,var(--bg) 8px 16px)}.offt{font:800 26px/1 'Barlow Condensed',sans-serif;color:var(--mut);margin-top:auto}.day.off .rp{margin-bottom:auto}
-.top{display:flex;justify-content:space-between;align-items:center}
+.dt{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 2px;border-bottom:0!important}
 .d{font:800 26px/1 'Barlow Condensed',sans-serif}
-.d small{display:none;font:600 15px 'Barlow Condensed',sans-serif;color:var(--mut);margin-left:6px}
 .box{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:3px;flex:none}
-.who{font:600 13px/1 'Barlow Condensed',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
-.blk+.blk{border-top:1px dashed var(--line);padding-top:6px}
+.c{padding:6px 10px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:48px;border-bottom:1px dashed var(--line)!important}
+.c.last{border-bottom:1px solid var(--line)!important}
+.rest{background:var(--off)}
+.lab{font:600 13px/1 'Barlow Condensed',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;display:flex;align-items:center;background:var(--off)}
+.lab.e{border-bottom:0!important}.dt+.c,.lab.e+.lab{}
+.off{background:repeating-linear-gradient(135deg,var(--off) 0 8px,var(--bg) 8px 16px);padding:6px 10px 10px;display:flex;flex-direction:column;gap:4px}.off .offt{margin-top:auto}.off .rp{margin-bottom:auto}
+.offt{font:800 26px/1 'Barlow Condensed',sans-serif;color:var(--mut)}
 .line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.line+.line{margin-top:4px}.line.solo{display:inline-flex;margin:0 5px 0 0}
 .tag{font:600 14px/1 'Barlow Condensed',sans-serif;color:#fff;padding:4px 7px;border-radius:4px;white-space:nowrap}
-.km{font:800 24px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
-.km.sm{font-size:19px}.km i{font-style:normal;font-size:15px;color:var(--mut);margin-left:1px}
+.km{font:800 22px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.km.sm{font-size:19px}.km i{font-style:normal;font-size:14px;color:var(--mut);margin-left:1px}
 .txt{font-size:15px;line-height:1.2}.km.sm+.txt{color:var(--mut);font-size:14px}
-.rp{font-size:15px;color:var(--mut)}
-.det{font-size:14px;color:var(--mut);line-height:1.25;margin-top:3px}
+.rp{font-size:14px;color:var(--mut)}
 .note{font-size:14px;color:var(--acc);font-weight:600;line-height:1.25}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px 32px;margin-top:18px}
 .foot h2{font:800 20px/1.1 'Barlow Condensed',sans-serif;margin:0 0 8px}
@@ -54,28 +55,21 @@ h1 span{color:var(--acc)}
 ul{margin:0;padding-left:18px;font-size:15px;line-height:1.4}
 li+li{margin-top:3px}
 .hint{font-size:14px;color:var(--mut);margin-top:14px}
-@media(max-width:900px){
- .grid{grid-template-columns:minmax(0,1fr);border:0}.grid>div{border:0}.hd{display:none}
- .wk{margin-top:16px;border-radius:4px}
- .day{min-height:0;display:grid;grid-template-columns:74px minmax(0,1fr) 20px;column-gap:12px;row-gap:6px;padding:10px 4px;border-bottom:1px solid var(--line)!important}
- .day .top{display:contents}.day .d{grid-row:1/span 3;grid-column:1}.day .d small{display:block;margin:4px 0 0}.day .box{grid-column:3;grid-row:1}
- .day>*:not(.top){grid-column:2}
- .foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.foot{grid-template-columns:minmax(0,1fr)}}
 @page{size:A4 landscape;margin:6mm}
 @media print{
  :root{color-scheme:light}
  body{font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .wrap{max-width:none;padding:0}
+ .wrap{max-width:none;padding:0}.scrollx{overflow:visible}.grid{min-width:0;grid-template-columns:44px repeat(7,minmax(0,1fr))}
  header{margin-bottom:6px;padding-top:5px;border-top-width:4px}
  h1{font-size:24pt}.sub,.meta{font-size:10pt}.meta b{font-size:13pt}
  .hd{padding:3px 8px;font-size:10.5pt}
- .pb{break-before:page;margin-top:0}
- .wk{padding:5px 8px;gap:2px 12px}.wk b,.wk .n{font-size:13pt}.wk span{font-size:10.5pt}
- .day{min-height:50mm;padding:6px 8px;gap:5px;break-inside:avoid}
- .d{font-size:17pt}.offt{font-size:20pt}.box{width:14px;height:14px}
- .who{font-size:8pt;margin-bottom:2px}.blk+.blk{padding-top:5px}
- .tag{font-size:9.5pt;padding:3px 5px}.km{font-size:16pt}.km.sm{font-size:13pt}.km i{font-size:9pt}
- .txt,.rp{font-size:10pt}.det,.note{font-size:9.5pt;margin-top:2px}.line+.line{margin-top:4px}.line.solo{display:inline-flex;margin:0 5px 0 0}
+ .pb{break-before:page}
+ .wk{padding:5px 8px}.wk b,.wk .n{font-size:13pt}.wk span{font-size:10.5pt}
+ .dt{padding:4px 8px 1px}.d{font-size:16pt}.box{width:13px;height:13px}
+ .c{min-height:14mm;padding:4px 7px;gap:3px}.lab{font-size:8pt;padding:4px 5px}
+ .tag{font-size:9.5pt;padding:3px 5px}.km{font-size:15pt}.km.sm{font-size:13pt}.km i{font-size:9pt}
+ .txt,.rp{font-size:9.5pt}.km.sm+.txt{font-size:9pt}.note{font-size:9pt}.offt{font-size:20pt}
  .foot{margin-top:8px;gap:4px 24px;break-inside:avoid}.foot h2{font-size:13pt;margin-bottom:4px}
  .leg{font-size:9.5pt;gap:3px}.leg h3{font-size:8.5pt;margin:3px 0 0}
  ul{font-size:9.5pt;line-height:1.35}
@@ -84,7 +78,7 @@ li+li{margin-top:3px}
 <header><div><h1>Décembre 2026 · <span>Sidious</span> et moi</h1>
 <p class="sub">Objectif mars 2027 : 5 km en cani-VTT. Course le matin, cani-VTT et VTT à midi, natation, gainage et renfo le soir.</p></div>
 <div class="meta">Du lundi 7 décembre au dimanche 3 janvier<br>Plus longue sortie : <b>3,5 → 4,5 km</b> en cani-VTT</div></header>
-<div class="grid" id="g"></div>
+<div class="scrollx"><div class="grid" id="g"></div></div>
 <div class="foot">
 <div><h2>Légende</h2><div class="leg" id="leg"></div></div>
 <div><h2>À chaque sortie avec Sidious</h2><ul>
@@ -111,17 +105,26 @@ const tag=(c,t)=>`<span class="tag" style="background:var(--${c})">${t}</span>`;
 const item=([s,k,x])=>k==='CV'?`<div class="line">${tag(k,M[k])}<span class="km">${fr(x)}<i>km</i></span></div>`
  :k==='VT'?(()=>{const [n,...r]=x.split(' km');return `<div class="line">${tag(k,M[k])}<span class="km sm">${n}<i>km</i></span><span class="txt">${r.join('').replace(/^,\s*/,'')}</span></div>`})()
  :`<div class="line">${tag(k,M[k])}<span class="txt">${x}</span></div>`;
-let h=J.map(j=>`<div class="hd">${j}</div>`).join('');
+let h='<div class="hd" style="grid-row:1;grid-column:1"></div>'+J.map((j,i)=>`<div class="hd" style="grid-row:1;grid-column:${i+2}">${j}</div>`).join('');
+const at=(r,c,cls,inner,span)=>`<div class="${cls}" style="grid-row:${r}${span?' / span '+span:''};grid-column:${c}">${inner}</div>`;
 S.forEach((w,wi)=>{
- h+=`<div class="wk${wi===2?' pb':''}"><b>${w.n}</b><span class="n">${w.km} km en cani-VTT</span><span>+ ${w.lb} km en liberté · ${w.x} de cani-VTT</span></div>`;
- h+=w.d.map(([d,it,note],i)=>{
-  const top=`<div class="top"><span class="d">${d}<small>${J[i]} ${mo(wi,i)}</small></span>${it?'<span class="box" aria-hidden="true"></span>':''}</div>`;
-  if(!it) return `<div class="day off">${top}<div class="offt">Off</div><div class="rp">Journée libre pour nous deux</div></div>`;
-  const rest=!it.some(x=>x[1]==='CV');
-  const rows=['m','d','s'].map(sl=>{const xs=it.filter(x=>x[0]===sl);
-   if(!xs.length&&!(sl==='d'&&rest))return '';
-   return `<div class="blk"><div class="who">${SL[sl]}</div>${xs.length?xs.map(item).join(''):'<div class="rp">Sidious au repos</div>'}</div>`}).join('');
-  return `<div class="day${rest?' rest':''}">${top}${rows||'<div class="rp">Repos</div>'}${note?`<div class="note">${note}</div>`:''}</div>`}).join('');
+ const r=2+wi*5;
+ h+=`<div class="wk${wi===2?' pb':''}" style="grid-row:${r}"><b>${w.n}</b><span class="n">${w.km} km en cani-VTT</span><span>+ ${w.lb} km en liberté · ${w.x} de cani-VTT</span></div>`;
+ h+=at(r+1,1,'lab e','');
+ ['m','d','s'].forEach((sl,k)=>{h+=at(r+2+k,1,'lab'+(k===2?' last':''),SL[sl])});
+ w.d.forEach(([d,it,note],i)=>{
+  const c=i+2;
+  if(!it){h+=at(r+1,c,'off',`<span class="d">${d}</span><span class="offt">Off</span><span class="rp">Journée libre pour nous deux</span>`,4);return}
+  const rest=!it.some(x=>x[1]==='CV'), R=rest?' rest':'';
+  h+=at(r+1,c,'dt'+R,`<span class="d">${d}</span><span class="box" aria-hidden="true"></span>`);
+  ['m','d','s'].forEach((sl,k)=>{
+   const xs=it.filter(x=>x[0]===sl);
+   let inner=xs.map(item).join('');
+   if(sl==='d'&&rest)inner+='<div class="rp">Sidious au repos</div>';
+   if(sl==='d'&&note)inner+=`<div class="note">${note}</div>`;
+   h+=at(r+2+k,c,'c'+R+(k===2?' last':''),inner);
+  });
+ });
 });
 document.getElementById('g').innerHTML=h;
 document.getElementById('leg').innerHTML=`<h3>Matin</h3><div>${tag('CP','Course')}Footing facile, jamais deux jours de suite</div>`+
