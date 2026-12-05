@@ -6,6 +6,21 @@ Ce dépôt sert à suivre et organiser ma pratique sportive. Ce fichier donne à
 
 - Toujours répondre et rédiger en **français**.
 
+## Objectif actuel
+
+- **Être très fort en cani-VTT pour mars 2027.** C'est la priorité : les plans d'entraînement s'organisent autour de cet objectif.
+- L'entraînement de Sidious fait partie du plan, au même titre que le mien.
+
+## Mes chiens
+
+| Chien | Discipline | Statut actuel |
+|---|---|---|
+| **Sidious** | Cani-VTT | À l'entraînement, objectif mars |
+| **Choubi** | Canicross | Pas entraînée actuellement |
+
+- **Sidious** : prévoir ses séances (endurance, vitesse, travail des ordres de direction), ses jours de repos et sa récupération dans chaque plan. Surveiller sa charge d'entraînement et son état physique.
+- **Choubi** : ne pas l'inclure dans les plans tant que je n'ai pas dit qu'on reprend son entraînement.
+
 ## Mes disciplines
 
 ### Canicross
@@ -33,4 +48,4 @@ Ce dépôt sert à suivre et organiser ma pratique sportive. Ce fichier donne à
 
 ## À compléter
 
-<!-- Ajouter ici : objectifs et compétitions, niveau, matériel, infos sur le(s) chien(s), disponibilités, blessures ou contraintes, organisation des fichiers du dépôt… -->
+<!-- Ajouter ici : compétitions et dates précises, niveau, matériel, âge/race/poids des chiens, disponibilités, blessures ou contraintes, organisation des fichiers du dépôt… -->
