@@ -11,7 +11,7 @@
    LAYOUT: bandeau par semaine (nom, km), 7 jours pleine largeur, légende et règles en pied */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121313);--ink:light-dark(#141414,#efefef);--mut:light-dark(#5d6266,#a4a9ad);--line:light-dark(#d4d6d8,#33373a);--off:light-dark(#f4f5f6,#1b1d1e);--acc:#ff6a13;
 --E:light-dark(#1f5fa8,#3d7fcc);--O:light-dark(#6b3fa0,#8b62c4);--V:light-dark(#d0430b,#d8561f);--Rc:light-dark(#2f7d6d,#2f8f7c);--L:light-dark(#141414,#000);
---CV:#e85d0c;--C:#e85d0c;--VT:light-dark(#3d6b1f,#4f8a2a);--LI:light-dark(#3d6b1f,#4f8a2a);--NA:light-dark(#0f7c99,#1a8fb0);--CP:light-dark(#8a5a12,#a06c1c);--RF:light-dark(#4b5258,#5c646b);--GA:light-dark(#4b5258,#5c646b)}
+--CV:#e85d0c;--VT:light-dark(#3d6b1f,#4f8a2a);--LI:light-dark(#3d6b1f,#4f8a2a);--NA:light-dark(#0f7c99,#1a8fb0);--CP:light-dark(#8a5a12,#a06c1c);--RF:light-dark(#4b5258,#5c646b);--GA:light-dark(#4b5258,#5c646b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -42,7 +42,7 @@ h1 span{color:var(--acc)}
 .tag{font:600 14px/1 'Barlow Condensed',sans-serif;color:#fff;padding:4px 7px;border-radius:4px;white-space:nowrap}
 .km{font:800 24px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
 .km.sm{font-size:19px}.km i{font-style:normal;font-size:15px;color:var(--mut);margin-left:1px}
-.txt{font-size:15px;line-height:1.2}
+.txt{font-size:15px;line-height:1.2}.km.sm+.txt{color:var(--mut);font-size:14px}
 .rp{font-size:15px;color:var(--mut)}
 .det{font-size:14px;color:var(--mut);line-height:1.25;margin-top:3px}
 .note{font-size:14px;color:var(--acc);font-weight:600;line-height:1.25}
@@ -82,7 +82,7 @@ li+li{margin-top:3px}
  .hint{display:none}}
 </style></head><body><div class="wrap">
 <header><div><h1>Décembre 2026 · <span>Sidious</span> et moi</h1>
-<p class="sub">Objectif mars 2027 : 5 km en cani-VTT ensemble. Pour moi, VTT, 2 courses et 2 natations par semaine, renfo.</p></div>
+<p class="sub">Objectif mars 2027 : 5 km en cani-VTT. Course le matin, cani-VTT et VTT à midi, natation, gainage et renfo le soir.</p></div>
 <div class="meta">Du lundi 7 décembre au dimanche 3 janvier<br>Plus longue sortie : <b>3,5 → 4,5 km</b> en cani-VTT</div></header>
 <div class="grid" id="g"></div>
 <div class="foot">
@@ -100,26 +100,31 @@ li+li{margin-top:3px}
 <p class="hint">Pour imprimer : ouvre la page seule, puis Ctrl+P (Cmd+P sur Mac), format A4 paysage. Les cases se cochent au stylo.</p>
 </div>
 <script>{
-const T={C:'Cani-VTT'};
-
-const M={CV:'Cani-VTT',VT:'VTT',NA:'Natation',CP:'Course',RF:'Renfo',GA:'Gainage'};
+const M={CV:'Cani-VTT',VT:'VTT',CP:'Course',NA:'Natation',GA:'Gainage',RF:'Renfo'};
+const SL={m:'Matin',d:'Midi',s:'Soir'};
 const J=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
-// [jour, type Sidious, km traction, détail Sidious, mes séances [[type, texte]], note, km en liberté]
-const S=[{"n": "Semaine 1 · Reprise", "km": "15", "lb": "19", "x": "5 sorties ensemble", "d": [[7, "C", 3, "", [["VT", "9 km"], ["NA", "40 min technique"]], "", 6], [8, "C", 3, "", [["VT", "9 km"], ["CP", "30 min, en enchaînement"]], "", 6], [9, 0, 0, "", [], "", 0], [10, "C", 3, "", [["VT", "18 km, dont 15 seul"], ["GA", "15 min"]], "", 0], [11, 0, 0, "", [["CP", "40 min facile"], ["NA", "30 min souple"]], "", 0], [12, "C", 2.5, "", [["VT", "2,5 km"], ["RF", "25 min"]], "", 0], [13, "C", 3.5, "", [["VT", "10,5 km"]], "", 7]]}, {"n": "Semaine 2 · Montée en charge", "km": "16,5", "lb": "21", "x": "5 sorties ensemble", "d": [[14, "C", 3, "", [["VT", "9 km"], ["NA", "45 min, dont 6 × 100 m"]], "", 6], [15, "C", 3.5, "", [["VT", "10,5 km"], ["CP", "30 min, en enchaînement"]], "", 7], [16, 0, 0, "", [], "", 0], [17, "C", 3, "", [["VT", "18 km, dont 15 seul"], ["GA", "15 min"]], "", 0], [18, 0, 0, "", [["CP", "45 min facile"], ["NA", "30 min souple"]], "", 0], [19, "C", 3, "", [["VT", "3 km"], ["RF", "25 min"]], "", 0], [20, "C", 4, "", [["VT", "12 km"]], "", 8]]}, {"n": "Semaine 3 · Noël, allégée", "km": "13", "lb": "13", "x": "4 sorties ensemble", "d": [[21, "C", 3, "", [["VT", "3 km"], ["NA", "40 min (si piscine ouverte)"]], "", 0], [22, "C", 3.5, "", [["VT", "9,5 km"], ["CP", "30 min, en enchaînement"]], "", 6], [23, 0, 0, "", [], "", 0], [24, 0, 0, "", [["CP", "35 min, le matin"], ["NA", "30 min souple (si ouverte)"]], "", 0], [25, 0, 0, "", [], "Noël : pas de restes de fête pour Sidious", 0], [26, "C", 2.5, "", [["VT", "2,5 km"], ["RF", "25 min"]], "", 0], [27, "C", 4, "", [["VT", "11 km"]], "", 7]]}, {"n": "Semaine 4 · Charge haute", "km": "17", "lb": "24", "x": "5 sorties ensemble", "d": [[28, "C", 3, "", [["VT", "10 km"], ["NA", "45 min"]], "", 7], [29, "C", 3.5, "", [["VT", "11,5 km"], ["CP", "30 min, en enchaînement"]], "", 8], [30, 0, 0, "", [], "", 0], [31, "C", 3, "", [["VT", "18 km, dont 15 seul"], ["GA", "15 min"]], "", 0], [1, 0, 0, "", [["CP", "40 min facile"], ["NA", "30 min souple (si ouverte)"]], "Pétards : garder Sidious au calme", 0], [2, "C", 3, "", [["VT", "3 km"], ["RF", "25 min"]], "", 0], [3, "C", 4.5, "", [["VT", "13,5 km"]], "", 9]]}];
+// [jour, [[moment m/d/s, sport, détail]] ou null si off, note]
+const S=[{"n": "Semaine 1 · Reprise", "km": "15", "lb": "19", "x": "5 sorties", "d": [[7, [["d", "CV", 3], ["d", "VT", "6 km, Sidious libre"], ["s", "NA", "40 min technique"]], ""], [8, [["m", "CP", "30 min facile"], ["d", "CV", 3], ["d", "VT", "6 km, Sidious libre"]], ""], [9, null, null], [10, [["d", "CV", 3], ["d", "VT", "15 km seul"], ["s", "GA", "15 min"]], ""], [11, [["m", "CP", "40 min facile"], ["s", "NA", "30 min souple"]], ""], [12, [["d", "CV", 2.5], ["s", "RF", "25 min"]], ""], [13, [["d", "CV", 3.5], ["d", "VT", "7 km, Sidious libre"]], ""]]}, {"n": "Semaine 2 · Montée en charge", "km": "16,5", "lb": "21", "x": "5 sorties", "d": [[14, [["d", "CV", 3], ["d", "VT", "6 km, Sidious libre"], ["s", "NA", "45 min, dont 6 × 100 m"]], ""], [15, [["m", "CP", "30 min facile"], ["d", "CV", 3.5], ["d", "VT", "7 km, Sidious libre"]], ""], [16, null, null], [17, [["d", "CV", 3], ["d", "VT", "15 km seul"], ["s", "GA", "15 min"]], ""], [18, [["m", "CP", "45 min facile"], ["s", "NA", "30 min souple"]], ""], [19, [["d", "CV", 3], ["s", "RF", "25 min"]], ""], [20, [["d", "CV", 4], ["d", "VT", "8 km, Sidious libre"]], ""]]}, {"n": "Semaine 3 · Noël, allégée", "km": "13", "lb": "13", "x": "4 sorties", "d": [[21, [["d", "CV", 3], ["s", "NA", "40 min (si piscine ouverte)"]], ""], [22, [["m", "CP", "30 min facile"], ["d", "CV", 3.5], ["d", "VT", "6 km, Sidious libre"]], ""], [23, null, null], [24, [["m", "CP", "35 min facile"], ["s", "NA", "30 min souple (si ouverte)"]], ""], [25, [], "Noël : pas de restes de fête pour Sidious"], [26, [["d", "CV", 2.5], ["s", "RF", "25 min"]], ""], [27, [["d", "CV", 4], ["d", "VT", "7 km, Sidious libre"]], ""]]}, {"n": "Semaine 4 · Charge haute", "km": "17", "lb": "24", "x": "5 sorties", "d": [[28, [["d", "CV", 3], ["d", "VT", "7 km, Sidious libre"], ["s", "NA", "45 min"]], ""], [29, [["m", "CP", "30 min facile"], ["d", "CV", 3.5], ["d", "VT", "8 km, Sidious libre"]], ""], [30, null, null], [31, [["d", "CV", 3], ["d", "VT", "15 km seul"], ["s", "GA", "15 min"]], ""], [1, [["m", "CP", "40 min facile"], ["s", "NA", "30 min souple (si ouverte)"]], "Pétards : garder Sidious au calme"], [2, [["d", "CV", 3], ["s", "RF", "25 min"]], ""], [3, [["d", "CV", 4.5], ["d", "VT", "9 km, Sidious libre"]], ""]]}];
 const mo=(w,i)=>(w===3&&i>=4)?'janv.':'déc.';
 const fr=v=>String(v).replace('.',',');
 const tag=(c,t)=>`<span class="tag" style="background:var(--${c})">${t}</span>`;
+const item=([s,k,x])=>k==='CV'?`<div class="line">${tag(k,M[k])}<span class="km">${fr(x)}<i>km</i></span></div>`
+ :k==='VT'?(()=>{const [n,...r]=x.split(' km');return `<div class="line">${tag(k,M[k])}<span class="km sm">${n}<i>km</i></span><span class="txt">${r.join('').replace(/^,\s*/,'')}</span></div>`})()
+ :`<div class="line">${tag(k,M[k])}<span class="txt">${x}</span></div>`;
 let h=J.map(j=>`<div class="hd">${j}</div>`).join('');
 S.forEach((w,wi)=>{
- h+=`<div class="wk${wi===2?' pb':''}"><b>${w.n}</b><span class="n">${w.km} km en cani-VTT</span><span>+ ${w.lb} km en liberté · ${w.x}</span></div>`;
- h+=w.d.map(([d,t,k,det,me,note,lb],i)=>i===2?`<div class="day off"><div class="top"><span class="d">${d}<small>${J[i]} ${mo(wi,i)}</small></span></div><div class="offt">Off</div><div class="rp">Journée libre pour nous deux</div></div>`:`<div class="day${t?'':' rest'}"><div class="top"><span class="d">${d}<small>${J[i]} ${mo(wi,i)}</small></span><span class="box" aria-hidden="true"></span></div>`+
-  `<div class="blk"><div class="who">Sidious</div>`+
-  (t?`<div class="sl"><div class="line">${tag(t,T[t])}<span class="km">${fr(k)}<i>km</i></span></div>`+(lb?`<div class="line">${tag('LI','Libre')}<span class="km sm">+${fr(lb)}<i>km</i></span></div>`:'')+`</div>`:`<div class="rp">Repos, balade</div>`)+
-  (det?`<div class="det">${det}</div>`:'')+`</div>`+
-  `<div class="blk mine"><div class="who">Moi</div>`+
-  (me.length?me.map(([c,x])=>`<div class="line${x?'':' solo'}">${tag(c,M[c])}${x?`<span class="txt">${x}</span>`:''}</div>`).join(''):`<div class="rp">Repos</div>`)+
-  `</div>`+(note?`<div class="note">${note}</div>`:'')+`</div>`).join('');
+ h+=`<div class="wk${wi===2?' pb':''}"><b>${w.n}</b><span class="n">${w.km} km en cani-VTT</span><span>+ ${w.lb} km en liberté · ${w.x} de cani-VTT</span></div>`;
+ h+=w.d.map(([d,it,note],i)=>{
+  const top=`<div class="top"><span class="d">${d}<small>${J[i]} ${mo(wi,i)}</small></span>${it?'<span class="box" aria-hidden="true"></span>':''}</div>`;
+  if(!it) return `<div class="day off">${top}<div class="offt">Off</div><div class="rp">Journée libre pour nous deux</div></div>`;
+  const rest=!it.some(x=>x[1]==='CV');
+  const rows=['m','d','s'].map(sl=>{const xs=it.filter(x=>x[0]===sl);
+   if(!xs.length&&!(sl==='d'&&rest))return '';
+   return `<div class="blk"><div class="who">${SL[sl]}</div>${xs.length?xs.map(item).join(''):'<div class="rp">Sidious au repos</div>'}</div>`}).join('');
+  return `<div class="day${rest?' rest':''}">${top}${rows||'<div class="rp">Repos</div>'}${note?`<div class="note">${note}</div>`:''}</div>`}).join('');
 });
 document.getElementById('g').innerHTML=h;
-document.getElementById('leg').innerHTML='<h3>Sidious</h3>'+`<div>${tag('C','Cani-VTT')}En traction, la distance progresse chaque semaine</div>`+`<div>${tag('LI','Libre')}Il suit mon VTT sans harnais, à son allure, juste après la séance</div>`+'<h3>Moi</h3>'+`<div>${tag('VT','VTT')}Total du jour, cani-VTT compris</div><div>${tag('NA','Natation')}${tag('CP','Course')}${tag('RF','Renfo')}${tag('GA','Gainage')}Seul</div>`;
+document.getElementById('leg').innerHTML=`<h3>Matin</h3><div>${tag('CP','Course')}Footing facile, jamais deux jours de suite</div>`+
+ `<h3>Midi</h3><div>${tag('CV','Cani-VTT')}Sidious en traction, la distance progresse chaque semaine</div><div>${tag('VT','VTT')}Juste après, Sidious libre derrière moi, ou seul le jeudi</div>`+
+ `<h3>Soir</h3><div>${tag('NA','Natation')}${tag('GA','Gainage')}${tag('RF','Renfo')}</div>`;
 }</script></body></html>
